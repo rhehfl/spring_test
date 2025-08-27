@@ -24,10 +24,10 @@
         <div class="card-body register-card-body">
             <p class="login-box-msg">회원 정보 수정</p>
 
-            <form action="#" th:action="@{'/members/' + ${member.seq}}" th:object="${member}" th:method="PUT">
+            <form action="#" th:action="@{'/members/' + ${member.mno}}" th:object="${member}" th:method="PUT">
 
                 <div class="input-group mb-3">
-                    <input type="hidden" name="seq" th:field="*{seq}" class="form-control" placeholder="seq" readonly>
+                    <input type="hidden" name="mno" th:field="*{mno}" class="form-control" placeholder="seq" readonly>
                     <div class="input-group-append">
                     </div>
                 </div>

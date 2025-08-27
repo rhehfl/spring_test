@@ -149,14 +149,14 @@
         <!-- Brand Logo -->
         <a href="/" class="brand-link">
             <img src="/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-            <span class="brand-text font-weight-light">MyAdmin</span>
+            <span class="brand-text font-weight-light">202112053구도윤</span>
         </a>
         <!-- Sidebar -->
         <div class="sidebar">
             <!-- Sidebar user panel (optional) -->
             <div class="user-panel mt-3 pb-3 mb-3 d-flex" th:if="${session.login != null && session.access == 'access'}">
                 <div class="image">
-                    <img src="/dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+                    <img src="/dist/img/a.avif" class="img-circle elevation-2" alt="User Image">
                 </div>
                 <div class="info">
                     <a href="/members/logout" class="d-block">[[${session.login.email}]]<br>
@@ -179,9 +179,10 @@
                     <img src="/dist/img/anonymous.png" class="img-circle elevation-2" alt="User Image">
                 </div>
                 <div class="info">
-                    <a href="/members/login" class="d-block">로그인전</a>
+                    <a href="/members/login" class="d-block"> 로그인 전 </a>
                 </div>
             </div>
+
 
             <!-- SidebarSearch Form -->
             <div class="form-inline">
@@ -227,7 +228,7 @@
 
                         <ul class="nav nav-treeview" th:if="${session.login != null}">
                             <li class="nav-item">
-                                <a th:href="'/members/' + ${session.login.seq}" class="nav-link">
+                                <a th:href="'/members/' + ${session.login.mno}" class="nav-link">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>Member Info</p>
                                 </a>

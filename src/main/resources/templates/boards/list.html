@@ -49,18 +49,19 @@
 
                     <!-- 검색창 부분-->
                     <div class="card-tools">
-                        <form th:action="@{'/boards'}" th:method="get">
+<!--                        <a class="page-link" th:href="@{/boards(page=${boards.startPage - 1},-->
+                        <form th:action="@{'/boards'}" th:object="${dto}"   th:method="get">
                             <div class="input-group input-group-sm" style="width: 350px;">
                                 <select class="form-control" name="sort">
                                     <option value=""> 정렬</option>
-                                    <option value="asc">asc</option>
-                                    <option value="desc">desc</option>
+                                    <option th:value="asc">asc</option>
+                                    <option th:value="desc">desc</option>
                                 </select>
                                 <select class="form-control" name="type">
                                     <option value=""> 검색</option>
-                                    <option value="t">title</option>
-                                    <option value="w">email</option>
-                                    <option value="c">content</option>
+                                    <option th:value="t">title</option>
+                                    <option th:value="w">email</option>
+                                    <option th:value="c">content</option>
                                 </select>
                                 <input type="text" name="keyword" class="form-control float-right" placeholder="keyword">
                                 <div class="input-group-append">

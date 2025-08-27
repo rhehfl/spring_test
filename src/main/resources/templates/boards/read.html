@@ -84,11 +84,11 @@
 
     <div class="card-footer">
       <div class="text-right">
-        <a  th:if="${(session.login != null && session.login.seq == dto.writerSeq && dto.block != 'block') || session.isadmin != null }"
+        <a  th:if="${(session.login != null && session.login.mno == dto.writerSeq && dto.block != 'block') || session.isadmin != null }"
             th:href="@{'/boards/' + ${dto.bno} + '/upform'}" class="btn btn-sm bg-teal">
           <i class="fas fa-comment"></i>update
         </a>
-        <a  th:if="${(session.login != null && session.login.seq == dto.writerSeq && dto.block != 'block') || session.isadmin != null }"
+        <a  th:if="${(session.login != null && session.login.mno == dto.writerSeq && dto.block != 'block') || session.isadmin != null }"
             th:href="@{'/boards/' + ${dto.bno} + '/delform'}" class="btn btn-sm btn-primary">
           <i class="fas fa-user"></i> Delete
         </a>
@@ -96,7 +96,13 @@
           <i class="fas fa-copy"></i> List
         </a>
       </div>
+      <form th:if="${session.login != null &&  session.isadmin != null}" th:action="@{'/boards/' + ${dto.bno} + '/block'}" method="post" style="display: flex; justify-content: end; margin-top: 5px;">
 
+        <button type="submit" class="btn btn-sm btn-primary">
+          <i class="fas fa-ban"></i>
+          <span th:text="${dto.block == 'unblock'} ? '차단' : '차단해제'"></span>
+        </button>
+      </form>
   </div>
   <!-- /.content-wrapper -->
 

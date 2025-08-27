@@ -81,7 +81,7 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
-                                        <th style="width: 30px">seq</th>
+                                        <th style="width: 30px">mno</th>
                                         <th style="width: 30px">id</th>
                                         <th style="width: 30px">name</th>
                                         <th style="width: 50px">email</th>
@@ -93,7 +93,7 @@
                                     <tbody>
 
                                     <tr th:each="members : ${members.dtoList}" >
-                                        <td><a th:href="@{'members/' + ${members.seq}}"> <span th:text="${members.seq}"></span></a></td>
+                                        <td><a th:href="@{'members/' + ${members.mno}}"> <span th:text="${members.mno}"></span></a></td>
                                         <td> <span th:text="${members.id}"></span></td>
                                         <td><span th:text="${members.name}"></span></td>
                                         <td><span th:text="${members.email}"></span></td>

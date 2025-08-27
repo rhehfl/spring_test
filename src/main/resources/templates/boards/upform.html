@@ -54,12 +54,16 @@
               </div>
             </div>
 
-            <form action="#" th:action="@{'/boards/' + ${board.bno}}" th:object="${board}" th:method="PUT">
+            <form method="post" th:action="@{'/boards/' + ${board.bno}}" th:object="${board}">
+              <input type="hidden" name="_method" value="put"/>
 
               <div class="card-body">
                 <div class="form-group">
                   <label for="inputBno"></label>
-                  <input type="hidden" name="bno" th:field="*{bno}"  id="inputBno" class="form-control" readonly>
+                  <input type="hidden" name="bno" th:field="*{bno}"  id="inputBno" class="f
+                  orm-control" readonly>
+                  <input type="hidden" name="block" th:field="*{block}"   class="form-control" readonly>
+                  <input type="hidden" name="views" th:field="*{views}"   class="form-control" readonly>
                 </div>
 
                 <div data-toggle="buttons" class="btn-group" role="group" th:if="${session.isadmin != null}">

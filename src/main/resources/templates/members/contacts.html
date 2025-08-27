@@ -24,8 +24,8 @@
 <!-- Site wrapper -->
 <div class="wrapper">
   <!-- Navbar -->
-  
-  <div th:replace="~{/nav :: navfrag}" />
+
+  <div th:replace="~{/nav :: navfrag}"></div>
 
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
@@ -57,7 +57,7 @@
                       <h2 class="lead"><b>name : <td><span th:text="${member.name}"></span></td></b></h2>
                       <ul class="ml-4 mb-0 fa-ul text-muted">
                         <li class="small"><span class="fa-li"><i class="fas fa-lg fa-building"></i></span> id: <td><span th:text="${member.id}"></span></td></li>
-                        <li class="small"><span class="fa-li"><i class="fas fa-lg fa-building"></i></span> seq: <td><span th:text="${member.seq}"></span></td></li>
+                        <li class="small"><span class="fa-li"><i class="fas fa-lg fa-building"></i></span> mno: <td><span th:text="${member.mno}"></span></td></li>
                         <li class="small"><span class="fa-li"><i class="fas fa-lg fa-building"></i></span> pw: <td><span th:text="${member.pw}"></span></td></li>
                         <li class="small"><span class="fa-li"><i class="fas fa-lg fa-building"></i></span> email: <td><span th:text="${member.email}"></span></td></li>
                         <li class="small"><span class="fa-li"><i class="fas fa-lg fa-building"></i></span> Address: <td><span th:text="${member.address}"></span></td></li>
@@ -97,16 +97,24 @@
 
                 <div class="card-footer" th:if="${(member.access == 'access') || session.isadmin != null}">
                     <div class="text-right">
-                      <a th:href="@{'/members/' + ${member.seq} + '/upform'}" class="btn btn-sm bg-teal">
+                      <a th:href="@{'/members/' + ${member.mno} + '/upform'}" class="btn btn-sm bg-teal">
                       <i class="fas fa-comment"></i>update
                       </a>
-                      <a th:href="@{'/members/' + ${member.seq} + '/delform'}" class="btn btn-sm btn-primary">
+                      <a th:href="@{'/members/' + ${member.mno} + '/delform'}" class="btn btn-sm btn-primary">
                         <i class="fas fa-user"></i> Delete
                       </a>
                       <a th:href="@{'/members'}" class="btn btn-sm btn-primary" th:if="${session.isadmin != null}">
                         <i class="fas fa-copy"></i> List
                       </a>
+
                 </div>
+                  <form th:if="${session.isadmin != null}" th:action="@{'/members/' + ${member.mno} + '/block'}" method="post">
+                    <input type="hidden" th:name="mno" th:value="${member.mno}" />
+                    <button type="submit" class="btn btn-sm btn-primary">
+                      <i class="fas fa-ban"></i>
+                      <span th:text="${member.access == 'unaccess'} ? '차단해제' : '차단'"></span>
+                    </button>
+                  </form>
         </div>
         <!-- /.card-footer -->
       </div>
